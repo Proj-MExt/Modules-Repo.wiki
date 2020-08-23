@@ -29,6 +29,7 @@ const ExampleModule = {
     "runcase": function:boolean
 }
 ```
+结构内的每一项都是可选的.  
   
 `config`的值是一个包含`configObject`的`array`,加载时Core将会使用`array`的`forEach`方法遍历并添加到设置菜单里.  
 **!注意!** 只有当模块与Core同时运行时,`config`才会被正常显示在配置菜单里.  
@@ -42,6 +43,7 @@ const ExampleModule = {
         "desc": string
 }
 ```
+结构内每一项都是**必须**的.  
 * `id` 指定数据名称,这个数据会被存入`ValueStorage`里,可以通过`valueStorage.get(id)`获取.  
 * `default` 指定一个默认值,模块初次加载时会向`ValueStorage`里存入这个默认值.
 * `type` 指定数据类型,必须为以下值中的一个:
@@ -103,4 +105,10 @@ const ExampleModule = {
 "runcase": ()=>{
     return document.getElementById("example") == null ? false : true
 }
+```
+### 3. 导出模块
+调用`MExt`里的`exportModule`方法即可导出模块,该方法可以接受多个函数.
+```
+MExt.exportModule(Module1);
+MExt.exportModule(Module1,Module2,Module3,Module4);
 ```
