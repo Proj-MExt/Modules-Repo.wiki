@@ -1,3 +1,5 @@
+# MCBBS Extender 模块开发快速起步
+
 ## 1. 定义脚本模块信息
 ```
 // ==UserScript==
