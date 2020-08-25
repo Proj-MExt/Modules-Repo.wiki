@@ -12,7 +12,7 @@
 // @name         Example Module
 // @namespace    https://example.zapic.cc/
 // @version      0.1
-// @description  Example Modulee
+// @description  Example Module
 // @author       Zapic
 // @match        https://www.mcbbs.net/*
 // @run-at       document-body
