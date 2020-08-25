@@ -36,7 +36,7 @@
     const MExt = unsafeWindow.MExt;
     const Module = {
         "core": () => { alert("LJYYSNMSL"); },
-        "style": "body {filter: gray-scale(1); } ",
+        "style": "body { filter: gray-scale(1); } ",
         "config": [
               {
                    "id": "ljyysnmsl",
@@ -46,7 +46,7 @@
                    "desc": "大喊LJYYSNMSL"
               }
         ],
-        "runcase": () => { return MExt.ValueStorage.get("ljyysnmsl") && window.location == "https://www.mcbbs.net/?458143" }
+        "runcase": () => { return (MExt.ValueStorage.get("ljyysnmsl") && window.location == "https://www.mcbbs.net/?458143"); }
     }
 })();
 ```
@@ -74,7 +74,7 @@ MExt.exportModule(Module);
     const MExt = unsafeWindow.MExt;
     const Module = {
         "core": () => { alert("LJYYSNMSL"); },
-        "style": "body {filter: gray-scale(1); } ",
+        "style": "body { filter: gray-scale(1); } ",
         "config": [
               {
                    "id": "ljyysnmsl",
@@ -84,7 +84,7 @@ MExt.exportModule(Module);
                    "desc": "大喊LJYYSNMSL"
               }
         ],
-        "runcase": () => { return MExt.ValueStorage.get("ljyysnmsl") && window.location == "https://www.mcbbs.net/?458143" }
+        "runcase": () => { return (MExt.ValueStorage.get("ljyysnmsl") && window.location == "https://www.mcbbs.net/?458143"); }
     }
     MExt.exportModule(Module);
 })();
