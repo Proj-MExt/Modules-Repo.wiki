@@ -106,6 +106,7 @@ const ExampleModule = {
     return document.getElementById("example") == null ? false : true
 }
 ```
+如果不指定`runcase`,模块将会始终被运行.  
 ### 3. 导出模块
 调用`MExt`里的`exportModule`方法即可导出模块,该方法可以接受多个函数.
 ```
