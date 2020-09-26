@@ -18,8 +18,7 @@
 ## 2. 创建基本结构
 ```
 (async () => {
-    await unsafeWindow.MExt;
-    const MExt = unsafeWindow.MExt;
+    const MExt = await new Promise(_ => { !unsafeWindow.MExt ? unsafeWindow.addEventListener("MExtLoaded", __ => { _(unsafeWindow.MExt) }) : _(unsafeWindow.MExt)});
     const Module = {
         "core": () => {},
         "style": "",
@@ -32,8 +31,7 @@
 ## 3. 编写代码
 ```
 (async () => {
-    await unsafeWindow.MExt;
-    const MExt = unsafeWindow.MExt;
+    const MExt = await new Promise(_ => { !unsafeWindow.MExt ? unsafeWindow.addEventListener("MExtLoaded", __ => { _(unsafeWindow.MExt) }) : _(unsafeWindow.MExt)});    const MExt = unsafeWindow.MExt;
     const Module = {
         "core": () => { alert("LJYYSNMSL"); },
         "style": "body { filter: gray-scale(1); } ",
@@ -46,7 +44,7 @@
                    "desc": "大喊LJYYSNMSL"
               }
         ],
-        "runcase": () => { return (MExt.ValueStorage.get("ljyysnmsl") && window.location == "https://www.mcbbs.net/?458143"); }
+        "runcase": () => { return (MExt.Storage.get("ljyysnmsl") && window.location == "https://www.mcbbs.net/?458143"); }
     }
 })();
 ```
@@ -70,7 +68,7 @@ MExt.exportModule(Module);
 // ==/UserScript==
 
 (async () => {
-    await unsafeWindow.MExt;
+    const MExt = await new Promise(_ => { !unsafeWindow.MExt ? unsafeWindow.addEventListener("MExtLoaded", __ => { _(unsafeWindow.MExt) }) : _(unsafeWindow.MExt)});
     const MExt = unsafeWindow.MExt;
     const Module = {
         "core": () => { alert("LJYYSNMSL"); },
@@ -84,7 +82,7 @@ MExt.exportModule(Module);
                    "desc": "大喊LJYYSNMSL"
               }
         ],
-        "runcase": () => { return (MExt.ValueStorage.get("ljyysnmsl") && window.location == "https://www.mcbbs.net/?458143"); }
+        "runcase": () => { return (MExt.Storage.get("ljyysnmsl") && window.location == "https://www.mcbbs.net/?458143"); }
     }
     MExt.exportModule(Module);
 })();
