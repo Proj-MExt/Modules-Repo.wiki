@@ -26,7 +26,7 @@ const ExampleModule = {
     "config": array(configObject),
     "core": function,
     "style": string,
-    "case": boolean
+    "case": function:boolean
 }
 ```
 结构内的每一项都是可选的.  
@@ -94,11 +94,11 @@ const ExampleModule = {
 `
 ```
 
-`case`需要一个类型为`boolean`的值,如果`case`的值为`true`,`core`内的代码将会被执行,`style`将会被添加到页面上,反之亦然.  
+`case`需要一个返回类型为`boolean`的函数,如果`case`的返回值为`true`,`core`内的代码将会被执行,`style`将会被添加到页面上,反之亦然.  
 但是无论如何,`config`都会被遍历并加载.
 你可以从`ValueStorage`里读取指定设置项的值:
 ```
-"case": MExt.ValueStorage.get(id)
+"case": () => {return MExt.ValueStorage.get(id)}
 ```
 或者自行判断:
 ```
