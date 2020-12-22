@@ -1,6 +1,6 @@
 # 模块结构  
 ### 1. 定义脚本Meta信息:
-由于模块依赖导出到`unsafeWindow`的`MExt`对象,所以需要与MCBBS Extender Core同时运行或者晚于MCBBS Extender Core运行.  
+由于模块依赖导出到`unsafeWindow`的`MExt`对象,所以需要与MCBBS Extender Core同时运行(`document-start`)或者晚于(`document-body`/`document-end`/...)MCBBS Extender Core运行.  
 同时需要获得使用`unsafeWindow`的权限,以从`unsafeWindow`导入`MExt`对象.
 ```
 // @run-at       document-body
