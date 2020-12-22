@@ -4,4 +4,4 @@
 * [[模块结构|Struct]]
 * [[文档参考|Reference]]
   * [MExt对象](Reference)
-  * [事件参考](Reference)
+  * [事件参考](Reference#事件)
