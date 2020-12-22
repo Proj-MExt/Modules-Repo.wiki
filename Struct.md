@@ -1,7 +1,7 @@
 # 模块结构  
 ### 1. 定义脚本Meta信息:
-由于模块依赖导出到外面的`MExt`对象,所以需要与MCBBS Extender Core同时运行或者晚于MCBBS Extender Core运行.  
-同时需要获得使用`unsafeWindow`的权限,以从外面导入`MExt`对象.
+由于模块依赖导出到`unsafeWindow`的`MExt`对象,所以需要与MCBBS Extender Core同时运行或者晚于MCBBS Extender Core运行.  
+同时需要获得使用`unsafeWindow`的权限,以从`unsafeWindow`导入`MExt`对象.
 ```
 // @run-at       document-body
 // @grant        unsafeWindow
@@ -26,7 +26,7 @@ const ExampleModule = {
     "config": array(configObject),
     "core": function,
     "style": string,
-    "runcase": function:boolean
+    "case": boolean
 }
 ```
 结构内的每一项都是可选的.  
@@ -94,19 +94,19 @@ const ExampleModule = {
 `
 ```
 
-`runcase`需要一个返回类型为`boolean`的`function`,如果`runcase`的返回值为`true`,模块的`core`将会被执行,`style`将会被添加到页面上,反之亦然.  
+`case`需要一个类型为`boolean`的值,如果`case`的值为`true`,`core`内的代码将会被执行,`style`将会被添加到页面上,反之亦然.  
 但是无论如何,`config`都会被遍历并加载.
 你可以从`ValueStorage`里读取指定设置项的值:
 ```
-"runcase": ()=>{return MExt.ValueStorage.get(id)}
+"case": MExt.ValueStorage.get(id)
 ```
 或者自行判断:
 ```
-"runcase": ()=>{
+"case": ()=>{
     return document.getElementById("example") == null ? false : true
 }
 ```
-如果不指定`runcase`,模块将会始终被运行.  
+如果不指定`case`,模块将会始终被运行.  
 ### 3. 导出模块
 调用`MExt`里的`exportModule`方法即可导出模块,该方法可以接受多个函数.
 ```
